@@ -35,6 +35,10 @@ Every command is: `/superitems [group] <action> <id> --flag value --flag value`
   --on_left_click playsound minecraft:entity.frog.ambient master @p
   --cooldown 5 --consume right
 /superitems give frog_stick [player] [amount]
+
+or
+
+
 ```
 * **Click flags:** `--on_right_click`, `--on_left_click`, `--cooldown s`, `--consume none|right|left|both`, `--cancel true|false`.
 * **Look:** `--name --description --material --model --glow --color #rrggbb` (leather dye).
@@ -52,11 +56,10 @@ Every command is: `/superitems [group] <action> <id> --flag value --flag value`
 * Sets: `--bonus "<n> <command>"` repeats while at least *n* pieces are worn (effects should outlast `--interval`). `--on_activate` / `--on_deactivate` fire once when the count is reached or lost.
 
 ## 5. Mobs, minibosses and bosses
+### Note that the following assumes the items "blade", "crown", and the "king_loot" pool have already been created.
 ```
-/superitems mob create king --tier boss --type wither_skeleton --name &4&lSkeleton King
-  --health 800 --damage 14 --speed 1.2x --scale 1.5 --mainhand blade --helmet crown
-  --timer 12 summon minecraft:skeleton ~ ~ ~   --phase 50 effect give @s minecraft:speed infinite 2 true
-  --loot king_loot --xp 300-500 --vanilla_drops false --announce server
+/superitems mob create king --tier boss --type wither_skeleton --name &4&lSkeleton King --health 800 --damage 14 --speed 1.2x --scale 1.5 --mainhand blade --helmet crown --timer 12 summon minecraft:skeleton ~ ~ ~ --phase 50 effect give @s minecraft:speed infinite 2 true --loot king_loot --xp 300-500 --vanilla_drops false --announce server
+
 /superitems mob spawn king [amount] [world x y z]
 ```
 * **Tiers:** `enemy`, `miniboss`, `boss`. Tier only sets defaults (bosses get a boss bar and never despawn); any default can be overridden.
@@ -70,9 +73,7 @@ Every command is: `/superitems [group] <action> <id> --flag value --flag value`
 
 ## 6. Loot tables
 ```
-/superitems loot create king_loot --rolls 1-2 --chance 100 --deliver drop
-  --entry 50 vanilla:bone 5-12   --entry 10 item:blade   --entry 5 item:crown chance=50
-  --entry 1 table:rare_gems      --entry 30 nothing      --always 1 vanilla:experience_bottle 3-6
+/superitems loot create king_loot --rolls 1-2 --chance 100 --deliver drop --entry 50 vanilla:bone 5-12 --entry 10 item:blade --entry 5 item:crown chance=50 --entry 1 table:rare_gems --entry 30 nothing --always 1 vanilla:experience_bottle 3-6
 ```
 * Entry = `weight kind:ref [amount] [chance=%]`. Kinds: `item:`, `vanilla:`, `table:` (nest tables), `command:`, `nothing`.
 * `--always` entries roll every time. `--deliver inventory` sends mob loot straight to the killer.
