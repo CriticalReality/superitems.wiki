@@ -72,6 +72,7 @@ or
 * `mob kill [id]` removes mobs without drops; `mob active` counts live ones.
 
 ## 6. Loot tables
+### Note that the following example assumes the items "blade", "crown", and "rare_gems" loot table have been created already.
 ```
 /superitems loot create king_loot --rolls 1-2 --chance 100 --deliver drop --entry 50 vanilla:bone 5-12 --entry 10 item:blade --entry 5 item:crown chance=50 --entry 1 table:rare_gems --entry 30 nothing --always 1 vanilla:experience_bottle 3-6
 ```
