@@ -1,3 +1,5 @@
+<img width="256" height="128" alt="si" src="https://github.com/user-attachments/assets/7d4cfec9-ba5f-4763-816c-d1a55797cf12" />
+
 # Welcome to the Superitems wiki.
 
 ## SuperItems 1.0.0 User Manual is on [page 1](https://github.com/CriticalReality/superitems/wiki/Page-1).
